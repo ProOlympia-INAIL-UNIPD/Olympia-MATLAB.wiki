@@ -14,7 +14,8 @@ The model definition files containing the definitions given in the present manus
 ## Calibration objects XML file
 This file contains the definition of the calibration objects that can be used by the OlympiaConfigurator to set the reconstruction of pointed markers. The file has the following structure:
 
-```<?xml version = "1.0" encoding = "UTF-8" ?>
+```xml
+<?xml version = "1.0" encoding = "UTF-8" ?>
 <calibration_objects>
     <object_name>
         <TailMarker>mkr1</TailMarker>
@@ -22,6 +23,7 @@ This file contains the definition of the calibration objects that can be used by
         <Tail2RealTip>250</Tail2RealTip>
     </object_name>
 </calibration_objects>
+```
 
 The main node is “calibration_objects”, which contains the calibration object name (e.g., arrow416 and object_name). Each object is defined by:
 * _TailMarker_: the closest marker to the wand handle
