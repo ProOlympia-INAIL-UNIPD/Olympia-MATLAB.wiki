@@ -11,8 +11,7 @@ OlympiaSW is based on the marker-based model proposed in *Di Marco, et al. (subm
 OlympiaSW has been developed to assist researchers and professionals working in sports science and rehabilitation and it  is based on the marker-based model described in:
 > Di Marco, R., Zullo, G., Breban, S.G. (submitted 2025)
 
-> ![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)  
-> [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15537123.svg)](https://doi.org/10.5281/zenodo.15537123)
+![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)  [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15537123.svg)](https://doi.org/10.5281/zenodo.15537123)
 
 ---
 
