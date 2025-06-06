@@ -21,7 +21,7 @@ OlympiaSW has been developed to assist researchers and professionals working in 
 - [Quick Start](./Quick-Start)
 - [Video Tutorials](./Video-Tutorials)
 - [Examples](./Examples)
-- [Advanced Features](./Advanced-Features)
+- [Future update and development](./Future-update-and-development)
 - [FAQ](./FAQ)
 - [How to Cite](./How-to-Cite)
 - [Contacts](./Contacts)
