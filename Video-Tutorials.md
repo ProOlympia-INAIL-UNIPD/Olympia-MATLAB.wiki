@@ -8,5 +8,3 @@ Below are short videos explaining how to use the key features of OlympiaSW.
 
 ## ▶️ Processing a Trial
 [![Watch on YouTube](https://img.youtube.com/vi/VIDEO_ID_3/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID_3)
-
-*(Replace `VIDEO_ID_X` with your actual YouTube IDs)*
