@@ -1,5 +1,3 @@
-# Introduction
-
 **OlympiaSW** is a MATLAB-based toolkit for the biomechanical analysis of sprinting. It enables the computation of:
 
 - Kinematic parameters
