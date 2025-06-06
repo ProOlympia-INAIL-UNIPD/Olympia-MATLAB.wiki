@@ -135,3 +135,47 @@ Each segment node is defined by:
 
 In the example above, for the head coordinate system, the origin is defined as the midpoint between LAM and RAM. The primary axis (axis1) is the unit vector from CH to GB. Having set seq to yzx, the primary axis is coincident with the y axis of the local coordinate system. The temporary axis (temp_axis) is the unit vector from GB to the origin. The normal axis to the plane defined by axis1 and temp_axis is the z axis of the local coordinate system. The x is the last axis to be computed and completes the right-handed orthonormal triad.
 
+## Kinematics XML file
+The `<model_name>.kinematics` file contains the definition of the joint models and the kinematic chain.
+
+```xml
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<kinematics>
+    <General>
+        <Joint label="Cervical" group="General" prox="Trunk" dist="Head" opt="0"
+               angleseq="zxy" type="free" JC="C7" />
+        <Joint ... />
+    </General>
+
+    <KinematicChain>
+        <unaffected_lower group="Left" joints="LeftHip, LeftKnee, LeftAnkle"
+                          endbody="ForcePlatform" />
+        ...
+    </KinematicChain>
+</kinematics>
+```
+
+Each joint node is defined by:
+* _label_: The name of the joint.
+* _group_: Any grouping the user might want to use to help defining the model (e.g., general, left and right).
+* _prox_: The label of the proximal segment of the joint.
+* _dist_: The label of the distal segment of the joint.
+* _opt_: Segment option label:
+  * 0 (default): No additional specification.
+  * 1: Optional segment.
+  * 2: Segment used exclusively for transfemoral amputees.
+  * 3: Segment used exclusively for transtibial amputees.
+* _angleseq_: The Euler/Cardan sequence used to decompose the joint rotation matrix (relative rotation of the distal segment relative to the proximal segment).
+* _type_: The type of mechanical joint associated with the model. This is now used as a description, and it does not add any specification to the kinematics calculation.
+* _JC_: The joint center label.
+
+The _KinematicChain_ node contains the definition of the kinematic chain associated with the most distal limb. The KinematicChain node includes:
+* _unaffected_lower_: The kinematic chain associated with an unaffected lower limb.
+* _tf_lower_: The kinematic chain associated with a lower limb of a person with a transfemoral amputation.
+* _tt_lower_: The kinematic chain associated with a lower limb of a person with a transtibial amputation.
+
+Each of these records must include the following attributes:
+* _group_: Any grouping the user might want to use to help defining the model (e.g., general, left and right).
+* _joints_: The ordered list of joint labels, from the most proximal to the most distal joint, onto which the external reactions should be projected.
+* _endbody_: The source body from which the measured reactions (i.e., ground reaction forces and moments) are measured and projected along the kinematic chain.
