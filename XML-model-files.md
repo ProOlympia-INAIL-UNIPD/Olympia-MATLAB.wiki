@@ -21,7 +21,7 @@ This file contains the definition of the calibration objects that can be used by
         <TipMarker>mkr2</TipMarker>
         <Tail2RealTip>250</Tail2RealTip>
     </object_name>
-</calibration_objects>```
+</calibration_objects>
 
 The main node is “calibration_objects”, which contains the calibration object name (e.g., arrow416 and object_name). Each object is defined by:
 * _TailMarker_: the closest marker to the wand handle
