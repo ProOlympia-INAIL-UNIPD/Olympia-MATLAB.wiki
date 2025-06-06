@@ -7,6 +7,6 @@ The following example shows how to launch OlympiaSW on a typical C3D dataset.
 
 > A flowchart of the architecture and processing steps is shown below:
 
-![OlympiaSW Architecture](../Imgs/SWarchitecture.png)
+![OlympiaSW Architecture](https://github.com/ProOlympia-INAIL-UNIPD/Olympia-MATLAB/blob/main/Imgs/SWarchitecture.png)
 
 For more details, see the [Video Tutorials](./Video-Tutorials) and the original paper (Di Marco et al., submitted 2025).
