@@ -17,5 +17,4 @@ OlympiaSW is based on the marker-based model proposed in *Di Marco, et al. (subm
 - [Advanced Features](./Advanced-Features)
 - [FAQ](./FAQ)
 - [How to Cite](./How-to-Cite)
-- [Contributing](./Contributing)
 - [Contacts](./Contacts)
