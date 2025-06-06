@@ -52,7 +52,7 @@ The `<model_name>.markerlist` file contains the whole marker set having consider
 
 The main node of the file is _MarkerSet_, whose label reports the name of the model. Each marker record must be defined using the following attributes:
 * _type_: marker type, with possible values:
- * _A_: anatomical
+  * _A_: anatomical
  * _T_: technical
  * _M_: mechanical
  * _V_: virtual. Each virtual marker must be complemented by a dedicated _VirtualMarkerDef_ node
