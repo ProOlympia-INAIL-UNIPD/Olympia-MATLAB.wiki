@@ -30,3 +30,108 @@ The main node is “calibration_objects”, which contains the calibration objec
 * _TipMarker_: the most distal marker on the wand, not necessarily coincident with the palpation point
 * _Tail2RealTip_: the distance between the TailMarker and the actual tip of the wand used to palpate the points to be reconstructed.
 
+## Marker list XML file
+The `<model_name>.markerlist` file contains the whole marker set having considered all its possible variations to be adapted to different configurations. The file structure has to be as follows:
+
+```xml
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<MarkerSet label="OLYMPIA">
+    <Marker type="T" label="H1" segment="Head" group="General" cluster="1" static="0"
+            calibrated="0" opt="0" radius="14" colorR="0.6" colorG="0.7" colorB="0.9"
+            visible="1" trajectory="0" />
+    <Marker ... />
+    
+    <!—- VIRTUAL MARKER DEF -->
+    <VirtualMarkerDef label="RCLM" method="centroid" source="RCLAM,RCLPM"/>
+    
+    <!—- CALIBRATEDs MARKER DEF -->
+    <CalibratedMarkerDef label="RCLM" wand="centroid" source=""/>
+</MarkerSet>
+```
+
+The main node of the file is _MarkerSet_, whose label reports the name of the model. Each marker record must be defined using the following attributes:
+* _type_: marker type, with possible values:
+> A: anatomical
+> T: technical
+> M: mechanical
+> V: virtual. Each virtual marker must be complemented by a dedicated _VirtualMarkerDef_ node
+* _label_: the marker name
+* _segment_: the segment to which the marker pertains
+* _group_: grouping attribute defined by the user. OlympiaSW considers left, right and general
+* _cluster_: is a Boolean, with 0 meaning the marker is not part of a cluster used to reconstruct other points and 1 meaning the opposite
+* _static_: is a Boolean, with 1 meaning the marker is removed after the static calibration trial, while 0 is used for markers to be used during both static and dynamic trials
+* _calibrated_: is a Boolean, with 0 being associated with standard markers and 1 with those theat have to be calibrated using marker-equipped pointers/wands. Each calibrated marker must be complemented by a dedicated _CalibratedMarkerDef_ node
+
+The _VirtualMarkerDef_ node must be defined within the _MarkerSet_ node and the label must match the one of the corresponding marker node. It must include the following attributes:
+* _method_: computational method used to define the virtual marker (e.g., Bell et al., 1990 method)
+* _source_: the list of points used to compute the virtual marker (e.g. in Bell et al., 1990 method the markers on the anterior and posterior iliac spines)
+
+The _CalibratedMarkerDef_ node must be defined within the _MarkerSet_ node and the label must match the one of the corresponding marker node. It must include the following attributes:
+* _wand_: the name of the calibration object stored in the `Wands.calobj` XML file and selected with the Olympia Configurator app.
+* _source_: manually filled with the absolute path to the C3D file containing the pointing trial for the specific marker.
+
+## Coord XML file
+The `<model_name>.coord` file contains the definition of the local coordinate systems given for the adopted model.
+
+The local coordinate systems definition is grouped under the main node _CoordinateSystems_, which then is divided in groups (e.g., the OlympiaSW *considers* general, left and right grouping for the segments).
+
+```xml
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
+<CoordinateSystems>
+    <General>
+        <Segment label="Head" group="General" points="H1,H2,H3,H4,GB,LAM,RAM,CH" opt="0"
+                 angleseq="xyz" endpoints="LAM,RAM" inertialalias="Head" comlabel="HDCOM">
+            <CoordSys>
+                <tag>HD</tag>
+                <origin>LAM</origin>
+                <origin>RAM</origin>
+                <axis1>
+                    <axis>
+                        <tail>CH</tail>
+                        <tip>GB</tip>
+                    </axis>
+                </axis1>
+                <temp_axis>
+                    <axis>
+                        <tail>GB</tail>
+                        <tip>origin</tip>
+                    </axis>
+                </temp_axis>
+                <seq>yzx</seq>
+            </CoordSys>    
+        </Segment>
+    ...
+    </General>
+</CoordinateSystems>
+```
+
+Each segment node is defined by:
+* _label_: The name of the segment.
+* _group_: Any grouping the user might want to use to help defining the model (e.g., general, left and right).
+* _points_: The list of all the points to be used to calculate the coordinate system.
+* _opt_: Segment option label:
+> 0 (default): No additional specification.
+> 1: Optional segment.
+> 2: Segment used exclusively for transfemoral amputees.
+> 3: Segment used exclusively for transtibial amputees.
+* _angleseq_: The sequence used to decompose the segment's orientation (rotation) matrix with respect to the global reference system.
+* _endpoints_: List of markers used to calculate the segment length, which is required for scaling its inertial parameters. 
+* _inertialalias_: The segment label, as defined in inertial parameter tables (de Leva, 1996).
+* _comlabel_: The name of the point associated with the segment’s center of mass.
+* _CoordSys_: containing the actual definition of the local coordinate system based on the points list, and includes:
+> _tag_: a shorter alternative for the segment label.
+> _origin_: Definition of the coordinate system origin:
+> * If only one origin record is provided, the origin corresponds to the specified point label.
+> * If multiple origin records are provided, the origin is computed as the centroid of the listed points.
+> _axis1_: Definition of the primary axis. This node can contain one or more axis records, each defined by tail and tip points:
+> * If an axis is defined by one tail and one tip, it is computed as the unit vector from tail to tip.
+> * If an axis is defined by two tail points and one tip, it is computed as the unit vector from the midpoint of the two tail points to tip.
+> * If an axis is defined by one tail and two tip points, it is computed as the unit vector from tail to the midpoint of the two tip points.
+> * If axis1 is defined by two axis records, the final axis is computed as the cross product of the first and the second axis vectors.
+> _temp_axis_: the definition of a temporary axis, defined as the axis1.
+> _seq_: the sequence which the axis definition is provided with. 
+
+In the example above, for the head coordinate system, the origin is defined as the midpoint between LAM and RAM. The primary axis (axis1) is the unit vector from CH to GB. Having set seq to yzx, the primary axis is coincident with the y axis of the local coordinate system. The temporary axis (temp_axis) is the unit vector from GB to the origin. The normal axis to the plane defined by axis1 and temp_axis is the z axis of the local coordinate system. The x is the last axis to be computed and completes the right-handed orthonormal triad.
+
