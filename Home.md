@@ -1,5 +1,3 @@
-# Welcome to the Olympia-MATLAB Wiki
-
 This Wiki provides complete documentation for [**OlympiaSW**](https://github.com/ProOlympia-INAIL-UNIPD/Olympia-MATLAB), a MATLAB-based software package for computing the kinematics, kinetics, and spatiotemporal parameters of sprinting.
 
 OlympiaSW is based on the marker-based model proposed in *Di Marco, et al. (submitted 2025)*.
