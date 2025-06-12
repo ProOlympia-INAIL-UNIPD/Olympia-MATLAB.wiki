@@ -19,7 +19,7 @@ OlympiaSW has been developed to assist researchers and professionals working in 
 
 - [Installation](./Installation)
 - [Quick Start](./Quick-Start)
-- [Quick Start](./XML-model-files)
+- [XML model files](./XML-model-files)
 - [Video Tutorials](./Video-Tutorials)
 - [Examples](./Examples)
 - [Future update and development](./Future-update-and-development)
