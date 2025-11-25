@@ -5,10 +5,10 @@ If you use OlympiaSW in your research, please cite it as follows:
 > DOI: [10.5281/zenodo.15537123](https://doi.org/10.5281/zenodo.15537123)
 
 ## Related publication
-If you refer to the acquisition protocol implemented in OlympiaSW, please also cite the following article:
-Di Marco, R., Breban, S. G., Zullo, G., Gariboldi, F., Scapinello, M., Migliore, G. L., Petrone, N., & Cutti, A. G. (2025).
-**A motion capture protocol for the kinematic analysis of transfemoral and transtibial sprinters.**
-Frontiers in Bioengineering and Biotechnology, Volume 13 – 2025.
+If you refer to the acquisition protocol implemented in OlympiaSW, please also cite the following article:  
+Di Marco, R., Breban, S.G., Zullo, G., Gariboldi, F., Scapinello, M., Migliore, G. L., Petrone, N., & Cutti, A.G.  
+**A motion capture protocol for the kinematic analysis of transfemoral and transtibial sprinters.**  
+_Frontiers in Bioengineering and Biotechnology, Volume 13 – 2025._  
 DOI: [10.3389/fbioe.2025.1655295](https://doi.org/10.3389/fbioe.2025.1655295)
 
 ### Bibtex
